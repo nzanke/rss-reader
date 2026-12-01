@@ -103,11 +103,28 @@ def parse_feed(text, base):
         m = re.match(r'(.*\S)\s+-\s+([^-]{1,30})$', t) if 'news.google.' in base else None   # Googleニュース「見出し - 媒体名」
         if m:
             t, s = m.group(1), s or m.group(2)
-        m = re.match(r'(.*?)\s*[(（]([^()（）]{1,30})[)）]\s*$', t) if 'ceek.jp' in base else None   # ceek「見出し（媒体名）」
-        if m:
-            t, s = m.group(1), m.group(2)
+        if 'ceek.jp' in base or 'news.yahoo.co.jp/rss/media' in base:   # 「見出し（媒体名）」
+            t, s2 = split_src(t)
+            s = s2 or s
         out.append({'u': urljoin(base, u), 't': t, 'd': d, 's': s})
     return out
+
+
+def split_src(t):
+    """見出し末尾の（媒体名）を外す。「（テレビ朝日系（ANN））」のような入れ子にも対応"""
+    t = t.rstrip()
+    if not t or t[-1] not in ')）':
+        return t, ''
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] in ')）':
+            depth += 1
+        elif t[i] in '(（':
+            depth -= 1
+            if depth == 0:
+                inner, head = t[i + 1:-1].strip(), t[:i].rstrip()
+                return (head, inner) if head and 1 <= len(inner) <= 40 else (t, '')
+    return t, ''
 
 
 def discover(text, base):
@@ -246,6 +263,10 @@ def main():
         st['added'] = added
         status[k] = st
         print(('○' if st['ok'] else '×'), f['name'], st.get('mode', ''), f"{st.get('n', 0)}件中 新着{added}件", st.get('err', ''))
+    strip = {fid(f) for f in feeds if 'ceek.jp' in f['url'] or 'news.yahoo.co.jp/rss/media' in f['url']}
+    for x in store.values():   # 以前に保存した見出しにも当てる
+        if x['f'] in strip and not x['s']:
+            x['t'], x['s'] = split_src(x['t'])
     live = {fid(f) for f in feeds}
     status = {k: v for k, v in status.items() if k in live}
     items = [x for x in store.values() if x['f'] in live and max(x['d'], x['seen']) >= NOW - KEEP]
