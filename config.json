@@ -1,0 +1,241 @@
+{
+  "_説明": "RSSリーダーの設定。サイトの「設定」タブから編集・保存できる（保存すると30分を待たずに取り直す）。feeds の type は auto（RSSかどうかを自分で判定し、RSSがなければページ内のRSSを探し、それもなければページのリンクを新着として拾う）／rss／page。pattern は page のとき記事リンクだけを拾う正規表現。rules の action は topic（そのタブの話題チップ）／copy（語を含む記事をそのタブにも出す）／star（★注目に集める）／hide（隠す）。",
+  "keep_days": 14,
+  "tabs": [
+    {
+      "id": "top",
+      "name": "主要"
+    },
+    {
+      "id": "anime",
+      "name": "アニメ"
+    },
+    {
+      "id": "politics",
+      "name": "政治"
+    },
+    {
+      "id": "chiba",
+      "name": "千葉"
+    },
+    {
+      "id": "blog",
+      "name": "ブログ"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "yahoo-top",
+      "name": "Yahoo!トピックス 主要",
+      "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+      "tab": "top",
+      "type": "auto"
+    },
+    {
+      "id": "nhk-top",
+      "name": "NHKニュース 主要",
+      "url": "https://www.nhk.or.jp/rss/news/cat0.xml",
+      "tab": "top",
+      "type": "auto"
+    },
+    {
+      "id": "yahoo-domestic",
+      "name": "Yahoo!トピックス 国内",
+      "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml",
+      "tab": "top",
+      "type": "auto"
+    },
+    {
+      "id": "nataliec",
+      "name": "コミックナタリー",
+      "url": "https://news.yahoo.co.jp/rss/media/nataliec/all.xml",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "anmanm",
+      "name": "アニメ！アニメ！",
+      "url": "https://news.yahoo.co.jp/rss/media/anmanmv/all.xml",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "animage",
+      "name": "アニメージュプラス",
+      "url": "https://news.yahoo.co.jp/rss/media/animage/all.xml",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "otakulab",
+      "name": "オタク総研",
+      "url": "https://news.yahoo.co.jp/rss/media/otakulab/all.xml",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "kaiyou",
+      "name": "KAI-YOU",
+      "url": "https://news.yahoo.co.jp/rss/media/kaiyou/all.xml",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "ceek-anime",
+      "name": "ceek「アニメ」",
+      "url": "https://news.ceek.jp/search.cgi?q=%E3%82%A2%E3%83%8B%E3%83%A1&feed=1",
+      "tab": "anime",
+      "type": "auto"
+    },
+    {
+      "id": "ceek-politics",
+      "name": "政治×時事通信・47NEWS",
+      "url": "https://news.ceek.jp/search.cgi?q=category_id%3Apolitics%20site%3Awww.jiji.com%2Cwww.47news.jp&feed=1",
+      "tab": "politics",
+      "type": "auto"
+    },
+    {
+      "id": "nhk-politics",
+      "name": "NHKニュース 政治",
+      "url": "https://www.nhk.or.jp/rss/news/cat4.xml",
+      "tab": "politics",
+      "type": "auto"
+    },
+    {
+      "id": "seijiyama",
+      "name": "政治山",
+      "url": "https://news.yahoo.co.jp/rss/media/seijiyama/all.xml",
+      "tab": "politics",
+      "type": "auto"
+    },
+    {
+      "id": "chibatopi",
+      "name": "千葉日報オンライン",
+      "url": "https://news.yahoo.co.jp/rss/media/chibatopi/all.xml",
+      "tab": "chiba",
+      "type": "auto"
+    },
+    {
+      "id": "chibatele",
+      "name": "チバテレ",
+      "url": "https://news.yahoo.co.jp/rss/media/chibatele/all.xml",
+      "tab": "chiba",
+      "type": "auto"
+    },
+    {
+      "id": "gnews-chiba",
+      "name": "Googleニュース「千葉県」",
+      "url": "https://news.google.com/rss/search?q=%E5%8D%83%E8%91%89%E7%9C%8C&hl=ja&gl=JP&ceid=JP:ja",
+      "tab": "chiba",
+      "type": "auto"
+    },
+    {
+      "id": "note-japotify",
+      "name": "ンジャメナ（note）",
+      "url": "https://note.com/japotify/rss",
+      "tab": "blog",
+      "type": "auto"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r-chiba",
+      "name": "千葉の話題",
+      "action": "copy",
+      "tab": "chiba",
+      "any": [
+        "千葉",
+        "船橋",
+        "柏市",
+        "松戸",
+        "市川市",
+        "成田",
+        "木更津",
+        "浦安",
+        "習志野",
+        "佐倉",
+        "幕張",
+        "銚子",
+        "房総"
+      ],
+      "none": [
+        "千葉ロッテ"
+      ]
+    },
+    {
+      "id": "r-anime-new",
+      "name": "制作決定",
+      "action": "topic",
+      "tab": "anime",
+      "any": [
+        "制作決定",
+        "アニメ化",
+        "放送決定",
+        "映画化",
+        "放送開始"
+      ],
+      "none": []
+    },
+    {
+      "id": "r-anime-obit",
+      "name": "訃報",
+      "action": "topic",
+      "tab": "anime",
+      "any": [
+        "死去",
+        "訃報",
+        "逝去",
+        "亡くなった"
+      ],
+      "none": []
+    },
+    {
+      "id": "r-anime-voice",
+      "name": "声優",
+      "action": "topic",
+      "tab": "anime",
+      "any": [
+        "声優"
+      ],
+      "none": []
+    },
+    {
+      "id": "r-pol-cabinet",
+      "name": "首相・内閣",
+      "action": "topic",
+      "tab": "politics",
+      "any": [
+        "首相",
+        "内閣",
+        "官房長官",
+        "閣議"
+      ],
+      "none": []
+    },
+    {
+      "id": "r-pol-election",
+      "name": "選挙",
+      "action": "topic",
+      "tab": "politics",
+      "any": [
+        "選挙",
+        "投開票",
+        "立候補",
+        "世論調査"
+      ],
+      "none": []
+    },
+    {
+      "id": "r-hide-pr",
+      "name": "広告記事を隠す",
+      "action": "hide",
+      "tab": "",
+      "any": [
+        "【PR】",
+        "［PR］",
+        "[PR]"
+      ],
+      "none": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+name: 新着を取得して公開
+# 30分ごと（と設定を保存したとき・「今すぐ取得」を押したとき）に、config.json の購読先を読み（fetch.py）、
+# data/ に保存して、site/ と合わせて gh-pages の枝に送る（GitHub Pages はこの枝を公開する）。
+# 既読・あとで読むは state の枝（state.json）にサイトから直接書き込む。この作業では触らない。
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 購読先を読む
+        run: python3 fetch.py
+      - name: データを保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -q -m "新着を更新"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
+      - name: 公開用の枝に送る
+        run: |
+          rm -rf _site && mkdir _site
+          cp -r site/. _site/
+          cp config.json data/items.json data/status.json _site/
+          touch _site/.nojekyll
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "公開"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
