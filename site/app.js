@@ -46,7 +46,7 @@ async function putFile(path, ref, data, sha, msg) {
 function merge(a, b) {
   const o = { read: { ...a.read }, later: { ...a.later } };
   for (const [k, v] of Object.entries(b.read || {})) if (!(k in o.read) || Math.abs(v) > Math.abs(o.read[k])) o.read[k] = v;
-  for (const [k, v] of Object.entries(b.later || {})) if (!(k in o.later) || (v.at || 0) > (o.later[k].at || 0)) o.later[k] = v;
+  for (const [k, v] of Object.entries(b.later || {})) if (!(k in o.later) || (v.mt || v.at || 0) > (o.later[k].mt || o.later[k].at || 0)) o.later[k] = v;
   return o;
 }
 function prune() {
@@ -125,7 +125,7 @@ function tm(d) {
 function toast(s) { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); }
 
 function tabsAll() {
-  return [...cfg.tabs.map(t => ({ id: t.id, name: t.name })), { id: '_star', name: '★注目' }, { id: '_later', name: 'あとで読む' }, { id: '_set', name: '設定' }];
+  return [...cfg.tabs.map(t => ({ id: t.id, name: t.name })), { id: '_star', name: '★注目' }, { id: '_later', name: 'ブックマーク' }, { id: '_set', name: '設定' }];
 }
 function inView(it, tab) {
   if (tab === '_star') return it.stars.length > 0;
@@ -217,26 +217,66 @@ function row(g) {
     <span class="tm">${tm(g.last)}</span>
     <div class="bd"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
       <div class="meta"><span>${esc(it.src)}</span>${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}
-        ${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連 ${others.length}件</span>` : ''}</div>
-      <div class="relbox"></div></div>
-    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="あとで読む（s）">${saved ? '■' : '□'}</button>
+        ${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連 ${others.length}件</span>` : ''}
+        ${saved ? tagView(it.id) : ''}</div>
+      <div class="relbox"></div><div class="tebox"></div></div>
+    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button>
       <button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button></span></li>`;
 }
 function relList(c) {
   return `<ul class="rel">${clusters[c].filter(x => !x.hidden).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" data-openid="${esc(x.id)}">${esc(x.t)}</a><span class="s">${esc(x.src)}・${tm(x.d)}</span></li>`).join('')}</ul>`;
 }
 
+function allTags() {
+  const c = {};
+  for (const v of Object.values(S.later)) if (!v.del) for (const t of v.tags || []) c[t] = (c[t] || 0) + 1;
+  return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
+}
+function tagView(id) {
+  const v = S.later[id];
+  return `${(v.tags || []).map(t => `<span class="btag">#${esc(t)}</span>`).join('')}<button class="badge" data-tagedit="${esc(id)}">${(v.tags || []).length ? 'タグを編集' : '＋タグ'}</button>`;
+}
+function tagEditor(id) {
+  const cur = new Set(S.later[id]?.tags || []);
+  return `<div class="tagedit">${allTags().map(([t]) => `<button class="chip ${cur.has(t) ? 'on' : ''}" data-tagtoggle="${esc(id)}" data-tag="${esc(t)}">#${esc(t)}</button>`).join('')}
+    <input type="text" data-tagnew="${esc(id)}" placeholder="新しいタグ（Enter）" enterkeyhint="done"><button class="btn sm" data-tagclose="1">閉じる</button></div>`;
+}
+function setTags(id, tags) { const v = S.later[id]; if (!v) return; v.tags = [...new Set(tags)]; v.mt = now(); changed(); }
+function openTagEditor(id) {
+  const row = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`), box = row?.querySelector('.tebox');
+  if (!box) return;
+  box.innerHTML = tagEditor(id);
+  const inp = box.querySelector('input'); if (matchMedia('(hover:hover)').matches) inp.focus();
+}
+function refreshRowTags(id) {
+  const row = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`); if (!row) return render();
+  const tv = row.querySelector('.meta'); tv.querySelectorAll('.btag,[data-tagedit]').forEach(x => x.remove()); tv.insertAdjacentHTML('beforeend', tagView(id));
+  const box = row.querySelector('.tebox'); if (box.innerHTML) { box.innerHTML = tagEditor(id); }
+  renderNav();
+}
 function renderLater() {
-  const L = Object.entries(S.later).filter(([, v]) => !v.del).sort((a, b) => b[1].at - a[1].at);
-  $('#main').innerHTML = `<div class="bar"><span>${L.length}件（記事が一覧から消えたあとも残ります）</span></div>` +
-    (L.length ? `<ul class="list">${L.map(([id, v]) => `<li class="row"><span class="tm">${tm(v.d)}</span><div class="bd"><a class="tt" href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.t)}</a><div class="meta">${esc(v.s)}・${tm(v.at)}に保存</div></div><span class="acts"><button class="btn sm" data-unlater="${esc(id)}">外す</button></span></li>`).join('')}</ul>` : '<p class="empty">一覧の □ を押すと、ここに保存されます。</p>');
+  const tags = allTags();
+  let L = Object.entries(S.later).filter(([, v]) => !v.del).sort((a, b) => b[1].at - a[1].at);
+  const notag = L.filter(([, v]) => !(v.tags || []).length).length;
+  const chips = [{ k: 'new', name: 'すべて', n: L.length }, ...tags.map(([t, n]) => ({ k: 'g:' + t, name: '#' + t, n })), ...(notag && tags.length ? [{ k: 'none', name: 'タグなし', n: notag }] : [])];
+  if (!chips.some(c => c.k === view.chip)) view.chip = 'new';
+  if (view.chip.startsWith('g:')) { const t = view.chip.slice(2); L = L.filter(([, v]) => (v.tags || []).includes(t)); }
+  if (view.chip === 'none') L = L.filter(([, v]) => !(v.tags || []).length);
+  const q = nz(view.bq || '');
+  if (q) L = L.filter(([, v]) => nz(v.t + ' ' + v.s + ' ' + (v.tags || []).join(' ')).includes(q));
+  $('#main').innerHTML = `<div class="chips">${chips.map(c => `<button class="chip ${c.k === view.chip ? 'on' : ''}" data-chip="${esc(c.k)}">${esc(c.name)}<span class="c">${c.n}</span></button>`).join('')}</div>
+    <div class="bar"><input type="search" id="bq" class="bq" placeholder="ブックマークを検索（見出し・媒体・タグ）" value="${esc(view.bq || '')}"><span>${L.length}件</span></div>` +
+    (L.length ? `<ul class="list">${L.map(([id, v]) => `<li class="row" data-id="${esc(id)}"><span class="tm">${tm(v.d)}</span><div class="bd"><a class="tt" href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.t)}</a>
+      <div class="meta"><span>${esc(v.s)}・${tm(v.at)}に保存</span>${tagView(id)}</div><div class="tebox"></div></div>
+      <span class="acts"><button class="btn sm" data-unlater="${esc(id)}">外す</button></span></li>`).join('')}</ul>`
+      : `<p class="empty">${Object.values(S.later).some(v => !v.del) ? '当てはまるブックマークはありません。' : '一覧の □ を押すとブックマークされ、タグを付けて分類できます（記事が一覧から消えたあとも残ります）。'}</p>`);
 }
 
 function toggleLater(id) {
   const it = items.find(x => x.id === id);
   const cur = S.later[id];
   if (cur && !cur.del) S.later[id] = { ...cur, del: true, at: now() };
-  else if (it) S.later[id] = { t: it.t, u: it.u, s: it.src, d: it.d, at: now() };
+  else if (it) { S.later[id] = { t: it.t, u: it.u, s: it.src, d: it.d, at: now(), tags: [] }; changed(); render(); openTagEditor(id); return; }
   changed(); render();
 }
 
@@ -253,6 +293,9 @@ document.addEventListener('click', e => {
     else { const nx = li.querySelector('.rel'); if (nx) nx.remove(); else li.insertAdjacentHTML('beforeend', relList(d.rel)); }
   }
   else if (d.later) toggleLater(d.later);
+  else if (d.tagedit) { const box = t.closest('.row').querySelector('.tebox'); if (box.innerHTML) box.innerHTML = ''; else openTagEditor(d.tagedit); }
+  else if (d.tagtoggle) { const v = S.later[d.tagtoggle], cur = v.tags || []; setTags(d.tagtoggle, cur.includes(d.tag) ? cur.filter(x => x !== d.tag) : [...cur, d.tag]); refreshRowTags(d.tagtoggle); }
+  else if (d.tagclose) { t.closest('.tebox').innerHTML = ''; if (view.tab === '_later') render(); }
   else if (d.unlater) { S.later[d.unlater] = { ...S.later[d.unlater], del: true, at: now() }; changed(); render(); }
   else if (d.toggle) { const ids = clusters[d.toggle].map(x => x.id); const r = ids.every(isRead); setRead(ids, !r); render(); }
   else if (t.id === 'readAll') { setRead(JSON.parse($('#main').dataset.ids || '[]')); render(); toast('表示中の記事を既読にしました'); }
@@ -260,6 +303,13 @@ document.addEventListener('click', e => {
   else if (t.id === 'showHidden') { view.showHidden = !view.showHidden; render(); }
   else if (t.id === 'fetchNow') fetchNow();
 });
+document.addEventListener('keydown', e => {
+  const id = e.target.dataset?.tagnew; if (!id || e.key !== 'Enter' || e.isComposing) return;
+  const t = e.target.value.trim().replace(/^#/, ''); e.preventDefault(); e.stopPropagation(); if (!t) return;
+  setTags(id, [...(S.later[id].tags || []), t]); e.target.value = ''; refreshRowTags(id);
+  const inp = document.querySelector(`.row[data-id="${CSS.escape(id)}"] [data-tagnew]`); if (inp) inp.focus();
+}, true);
+document.addEventListener('input', e => { if (e.target.id === 'bq') { view.bq = e.target.value; const pos = e.target.selectionStart; renderLater(); const b = $('#bq'); b.focus(); b.setSelectionRange(pos, pos); } });
 document.addEventListener('change', e => { if (e.target.id === 'unreadOnly') { unreadOnly = e.target.checked; LS.set('unreadOnly', unreadOnly); render(); } });
 addEventListener('hashchange', () => { view.tab = location.hash.slice(1); view.chip = 'new'; view.limit = 120; view.showHidden = false; render(); scrollTo(0, 0); });
 
