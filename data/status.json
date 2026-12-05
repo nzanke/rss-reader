@@ -1,146 +1,146 @@
 {
  "yahoo-top": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 8
+  "last_ok": 1796510757,
+  "added": 2
  },
  "nhk-top": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 7,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 7
+  "last_ok": 1796510757,
+  "added": 6
  },
  "yahoo-domestic": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 3
+  "last_ok": 1796510757,
+  "added": 0
  },
  "nataliec": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 8
+  "last_ok": 1796510757,
+  "added": 1
  },
  "anmanm": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 9
+  "last_ok": 1796510757,
+  "added": 0
  },
  "animage": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 3
+  "last_ok": 1796510757,
+  "added": 0
  },
  "otakulab": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 3
+  "last_ok": 1796510757,
+  "added": 1
  },
  "kaiyou": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
+  "last_ok": 1796510757,
   "added": 1
  },
  "ceek-anime": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 100,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 100
+  "last_ok": 1796510757,
+  "added": 25
  },
  "ceek-politics": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 100,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 7
+  "last_ok": 1796510757,
+  "added": 5
  },
  "nhk-politics": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 119,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 3
+  "last_ok": 1796510757,
+  "added": 0
  },
  "seijiyama": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 4,
   "fails": 0,
-  "last_ok": 1796488133,
+  "last_ok": 1796510757,
   "added": 0
  },
  "chibatopi": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
-  "n": 48,
+  "n": 47,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 2
+  "last_ok": 1796510757,
+  "added": 0
  },
  "chibatele": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1796488133,
+  "last_ok": 1796510757,
   "added": 0
  },
  "gnews-chiba": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
-  "n": 109,
+  "n": 103,
   "fails": 0,
-  "last_ok": 1796488133,
-  "added": 22
+  "last_ok": 1796510757,
+  "added": 24
  },
  "note-japotify": {
-  "at": 1796488133,
+  "at": 1796510757,
   "ok": true,
   "mode": "rss",
   "n": 25,
   "fails": 0,
-  "last_ok": 1796488133,
+  "last_ok": 1796510757,
   "added": 0
  }
 }
