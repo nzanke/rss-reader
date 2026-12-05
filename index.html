@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RSSリーダー</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 半角（数字・英字）は BIZ UDゴシック、日本語は BIZ UDPゴシック -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=swap&text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>RSSリーダー</h1>
+    <div class="headr">
+      <span id="updated" class="muted"></span>
+      <button id="fetchNow" class="btn sm" hidden title="30分を待たずに購読先を読み直す">今すぐ取得</button>
+      <span id="sync" class="sync"></span>
+    </div>
+  </header>
+  <nav class="nav" id="nav"></nav>
+  <main id="main"><p class="muted">読み込み中…</p></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+<script data-goatcounter="https://nzanke.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
