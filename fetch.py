@@ -157,7 +157,8 @@ def parse_page(text, base, pattern):
             p = urlsplit(u)
             if p.netloc != host or p.path.strip('/') == '' or u.rstrip('/') == base.rstrip('/'):
                 continue
-        t = clean(m.group(2))
+        hd = re.search(r'<(h[1-4])\b[^>]*>(.*?)</\1>', m.group(2), re.S | re.I) or re.search(r'class=["\'][^"\']*\btitle\b[^"\']*["\'][^>]*>(.*?)</', m.group(2), re.S | re.I)
+        t = clean(hd.group(hd.lastindex) if hd else m.group(2))   # カードの中に見出しの欄があればそれだけ使う（リード文を混ぜない）
         if len(t) < (6 if pattern else 14) or canon(u) in seen:
             continue
         seen.add(canon(u))

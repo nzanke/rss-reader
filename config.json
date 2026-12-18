@@ -117,6 +117,34 @@
           "アニメ"
         ]
       }
+    },
+    {
+      "id": "kaiyou",
+      "name": "KAI-YOU",
+      "url": "https://kai-you.net/contents/feed.rss",
+      "tab": "anime",
+      "type": "rss",
+      "section": {
+        "keep": [
+          "アニメ"
+        ]
+      }
+    },
+    {
+      "id": "animehack",
+      "name": "アニメハック",
+      "url": "https://anime.eiga.com/news/",
+      "tab": "anime",
+      "type": "page",
+      "pattern": "anime\\.eiga\\.com/news/\\d+/?$"
+    },
+    {
+      "id": "oricon-anime",
+      "name": "オリコン（アニメ）",
+      "url": "https://www.oricon.co.jp/news/tag/id/news_anime/",
+      "tab": "anime",
+      "type": "page",
+      "pattern": "oricon\\.co\\.jp/news/\\d+/$"
     }
   ],
   "rules": [
