@@ -144,7 +144,8 @@ function tm(d) {
   if (day === today) return hm;
   return x.toLocaleDateString('ja-JP', { ...TZ, month: 'numeric', day: 'numeric' }) + ' ' + hm;
 }
-function tmRow(d) {   // 一覧の時刻：スマホでは前日以前を日付だけにする
+function tmRow(d, nt) {   // 一覧の時刻：スマホでは前日以前を日付だけにする。nt（時刻のない記事）は日付だけ
+  if (nt) return new Date(d * 1000).toLocaleDateString('ja-JP', { ...TZ, month: 'numeric', day: 'numeric' });
   const x = tm(d), i = x.indexOf(' ');
   return i < 0 ? x : `${x.slice(0, i)}<span class="hh">${x.slice(i)}</span>`;
 }
@@ -246,7 +247,7 @@ function row(g) {
   const read = groupRead(g), saved = S.later[it.id] && !S.later[it.id].del;
   const srcN = sourcesOf(g.c);
   return `<li class="row ${read ? 'read' : ''}" data-c="${esc(g.c)}" data-id="${esc(it.id)}">
-    <span class="tm">${tmRow(g.last)}</span>${fav(it.u, it.src, it.h)}
+    <span class="tm">${tmRow(g.last, g.members.every(x => x.nt))}</span>${fav(it.u, it.src, it.h)}
     <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
       <span class="meta">${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>

@@ -88,53 +88,5 @@
   "fails": 0,
   "last_ok": 1797574731,
   "added": 0
- },
- "animeanime": {
-  "at": 1797574731,
-  "ok": true,
-  "mode": "rss",
-  "n": 50,
-  "fails": 0,
-  "last_ok": 1797574731,
-  "skipped": 0,
-  "added": 0
- },
- "mantan": {
-  "at": 1797574731,
-  "ok": true,
-  "mode": "rss",
-  "n": 50,
-  "fails": 0,
-  "last_ok": 1797574731,
-  "skipped": 0,
-  "added": 0
- },
- "kaiyou": {
-  "at": 1797574731,
-  "ok": true,
-  "mode": "rss",
-  "n": 20,
-  "fails": 0,
-  "last_ok": 1797574731,
-  "skipped": 0,
-  "added": 0
- },
- "animehack": {
-  "at": 1797574731,
-  "ok": true,
-  "mode": "page",
-  "n": 23,
-  "fails": 0,
-  "last_ok": 1797574731,
-  "added": 0
- },
- "oricon-anime": {
-  "at": 1797574731,
-  "ok": true,
-  "mode": "page",
-  "n": 30,
-  "fails": 0,
-  "last_ok": 1797574731,
-  "added": 0
  }
 }

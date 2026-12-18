@@ -1,5 +1,5 @@
 {
-  "_説明": "RSSリーダーの設定。サイトの「設定」タブから編集・保存できる（保存すると30分を待たずに取り直す）。feeds の type は auto（RSSかどうかを自分で判定し、RSSがなければページ内のRSSを探し、それもなければページのリンクを新着として拾う）／rss／page。pattern は page のとき記事リンクだけを拾う正規表現。rules の action は topic（そのタブの話題チップ）／copy（語を含む記事をそのタブにも出す）／star（★注目に集める）／hide（隠す）。 section を付けた購読先は、新しい記事のページを開いてジャンル（articleSection・階層表示）を読み、keep のどれかに当たる記事だけを残す。",
+  "_説明": "RSSリーダーの設定。サイトの「設定」タブから編集・保存できる（保存すると30分を待たずに取り直す）。feeds の type は auto（RSSかどうかを自分で判定し、RSSがなければページ内のRSSを探し、それもなければページのリンクを新着として拾う）／rss／page。pattern は page のとき記事リンクだけを拾う正規表現。rules の action は topic（そのタブの話題チップ）／copy（語を含む記事をそのタブにも出す）／star（★注目に集める）／hide（隠す）。 section を付けた購読先は、新しい記事のページを開いてジャンル（articleSection・階層表示）を読み、keep のどれかに当たる記事だけを残す。 type=newsall はアニメニュース検索（nzanke/anime-news-all）の newsall.json をそのまま読む（振り分け・絞り込みはアニメニュース検索の側で済んでいる）。",
   "keep_days": 14,
   "tabs": [
     {
@@ -95,56 +95,12 @@
       "type": "auto"
     },
     {
-      "id": "animeanime",
-      "name": "アニメ！アニメ！",
-      "url": "https://animeanime.jp/rss20/index.rdf",
+      "id": "anime-news-all",
+      "name": "アニメニュース検索",
+      "url": "https://nzanke.github.io/anime-news-all/newsall.json",
       "tab": "anime",
-      "type": "rss",
-      "section": {
-        "keep": [
-          "アニメ"
-        ]
-      }
-    },
-    {
-      "id": "mantan",
-      "name": "MANTANWEB",
-      "url": "https://mantan-web.jp/index.rss",
-      "tab": "anime",
-      "type": "rss",
-      "section": {
-        "keep": [
-          "アニメ"
-        ]
-      }
-    },
-    {
-      "id": "kaiyou",
-      "name": "KAI-YOU",
-      "url": "https://kai-you.net/contents/feed.rss",
-      "tab": "anime",
-      "type": "rss",
-      "section": {
-        "keep": [
-          "アニメ"
-        ]
-      }
-    },
-    {
-      "id": "animehack",
-      "name": "アニメハック",
-      "url": "https://anime.eiga.com/news/",
-      "tab": "anime",
-      "type": "page",
-      "pattern": "anime\\.eiga\\.com/news/\\d+/?$"
-    },
-    {
-      "id": "oricon-anime",
-      "name": "オリコン（アニメ）",
-      "url": "https://www.oricon.co.jp/news/tag/id/news_anime/",
-      "tab": "anime",
-      "type": "page",
-      "pattern": "oricon\\.co\\.jp/news/\\d+/$"
+      "type": "newsall",
+      "max": 2000
     }
   ],
   "rules": [

@@ -184,12 +184,34 @@ def page_title(u):
     return clean(m.group(1)) if m else None
 
 
+def parse_newsall(text):
+    """newsall.json の items（d=日付だけ・t・u・s・g）を読む。日付しかないので、今日の記事は見つけた時刻、
+    前日以前は日付の正午にして nt=1（表示は日付だけ）にする"""
+    jst = datetime.timezone(datetime.timedelta(hours=9))
+    today = datetime.datetime.now(jst).strftime('%Y-%m-%d')
+    out = []
+    for x in json.loads(text).get('items', []):
+        if not x.get('u') or not x.get('t') or not x.get('d'):
+            continue
+        if x['d'] >= today:
+            d, nt = NOW, 0
+        else:
+            d, nt = int(datetime.datetime.strptime(x['d'] + ' 12:00', '%Y-%m-%d %H:%M').replace(tzinfo=jst).timestamp()), 1
+        out.append({'u': x['u'], 't': x['t'], 'd': d, 's': x.get('s', ''), **({'g': x['g']} if x.get('g') else {}), **({'nt': 1} if nt else {})})
+    return out
+
+
 def read_feed(f):
     """1つの購読先を読む。戻り値：(記事の一覧, 状態)"""
     st = {'at': NOW, 'ok': False}
     try:
         typ = f.get('type', 'auto')
         text, final = get(f['url'])
+        if typ == 'newsall':   # アニメニュース検索（nzanke/anime-news-all）が公開している仕上がりの一覧をそのまま読む
+            st['mode'] = 'newsall'
+            items = parse_newsall(text)
+            st['ok'], st['n'] = True, len(items)
+            return items, st
         if typ == 'page' or (typ == 'auto' and not is_feed(text) and f.get('pattern')):
             st['mode'] = 'page'
             items = parse_page(text, final, f.get('pattern', ''))
@@ -336,7 +358,7 @@ def main():
                     continue
                 x['g'] = g
             d = x['d'] if 0 < x['d'] <= NOW + 600 else NOW
-            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {}), **({'g': x['g']} if x.get('g') else {})}
+            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {}), **({'g': x['g']} if x.get('g') else {}), **({'nt': 1} if x.get('nt') else {})}
             added += 1
         st['added'] = added
         status[k] = st
@@ -351,7 +373,8 @@ def main():
     by = {}
     for x in sorted(items, key=lambda x: -x['d']):
         by.setdefault(x['f'], []).append(x)
-    items = [x for v in by.values() for x in v[:PER_FEED]]
+    lim = {fid(f): int(f.get('max', PER_FEED)) for f in feeds}   # 購読先ごとの上限（max があればそれ）
+    items = [x for k, v in by.items() for x in v[:lim.get(k, PER_FEED)]]
     cluster(items)
     items.sort(key=lambda x: -x['d'])
     json.dump({'updated': NOW, 'items': items}, open(ITEMS, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
