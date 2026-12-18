@@ -165,6 +165,12 @@ function groupsFor(list) {
 }
 const groupRead = g => g.members.every(x => isRead(x.id));
 
+// 小カテゴリ（新着・話題・購読先・タグ）は、大カテゴリの下の段に出す
+function subNav(chips) {
+  const el = $('#sub'); el.hidden = !chips;
+  el.innerHTML = chips ? chips.map(c => `<a href="javascript:void 0" class="${c.k === view.chip ? 'on' : ''}" data-chip="${esc(c.k)}">${esc(c.name)}${c.n ? `<span class="n">${c.n}</span>` : ''}</a>`).join('') : '';
+  el.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
 function renderNav() {
   const counts = {};
   for (const it of items) if (!it.hidden && !isRead(it.id)) { for (const t of it.tabs) counts[t] = (counts[t] || 0) + 1; if (it.stars.length) counts._star = (counts._star || 0) + 1; }
@@ -179,7 +185,7 @@ function render() {
   $('#updated').textContent = updated ? '更新 ' + tm(updated) : '';
   $('#fetchNow').hidden = !token;
   if (!token) syncMsg('');
-  if (view.tab === '_set') return renderSettings();
+  if (view.tab === '_set') { subNav(null); return renderSettings(); }
   if (view.tab === '_later') return renderLater();
   renderTab();
 }
@@ -214,7 +220,7 @@ function renderTab() {
     if (top.length < 8) { const usedF = new Set(top.map(g => g.rep.f)); for (const g of tg) { if (top.length >= 8) break; if (!top.includes(g) && g.srcN < 2 && !usedF.has(g.rep.f)) { top.push(g); usedF.add(g.rep.f); } } }
     if (top.length) h += `<section class="topics"><h2>トピックス${isFirst ? '（全タブ）' : ''}</h2><ol>${top.map(g => topicRow(g)).join('')}</ol></section>`;
   }
-  h += `<div class="chips">${chips.map(c => `<button class="chip ${c.k === view.chip ? 'on' : ''}" data-chip="${esc(c.k)}">${esc(c.name)}${c.n ? `<span class="c">${c.n}</span>` : ''}</button>`).join('')}</div>`;
+  subNav(chips);
   h += `<div class="bar"><label><input type="checkbox" id="unreadOnly" ${unreadOnly ? 'checked' : ''}>未読だけ</label>
     <span>${groups.length}件</span>${hiddenN ? `<button class="btn sm" id="showHidden">${view.showHidden ? '隠した記事を戻す' : `隠した記事 ${hiddenN}件を表示`}</button>` : ''}
     <span class="sp"></span><button class="btn sm" id="readAll">表示中を既読にする</button></div>`;
@@ -283,8 +289,8 @@ function renderLater() {
   if (view.chip === 'none') L = L.filter(([, v]) => !(v.tags || []).length);
   const q = nz(view.bq || '');
   if (q) L = L.filter(([, v]) => nz(v.t + ' ' + v.s + ' ' + (v.tags || []).join(' ')).includes(q));
-  $('#main').innerHTML = `<div class="chips">${chips.map(c => `<button class="chip ${c.k === view.chip ? 'on' : ''}" data-chip="${esc(c.k)}">${esc(c.name)}<span class="c">${c.n}</span></button>`).join('')}</div>
-    <div class="bar"><input type="search" id="bq" class="bq" placeholder="ブックマークを検索（見出し・媒体・タグ）" value="${esc(view.bq || '')}"><span>${L.length}件</span></div>` +
+  subNav(chips);
+  $('#main').innerHTML = `<div class="bar"><input type="search" id="bq" class="bq" placeholder="ブックマークを検索（見出し・媒体・タグ）" value="${esc(view.bq || '')}"><span>${L.length}件</span></div>` +
     (L.length ? `<ul class="list">${L.map(([id, v]) => `<li class="row" data-id="${esc(id)}"><span class="tm">${tmRow(v.d)}</span>${fav(v.u, v.s, v.h)}<div class="bd"><div class="ln"><a class="tt" href="${esc(v.u)}" target="_blank" rel="noopener" title="${esc(v.t)}（${esc(v.s)}・${tm(v.at)}に保存）">${esc(v.t)}</a>
       <span class="meta">${tagView(id)}</span></div><div class="tebox"></div></div>
       <span class="acts"><button class="btn sm" data-unlater="${esc(id)}">外す</button></span></li>`).join('')}</ul>`
@@ -303,7 +309,7 @@ function toggleLater(id) {
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-open],[data-openid]');
   if (a) { const ids = a.dataset.open ? clusters[a.dataset.open].map(x => x.id) : [a.dataset.openid]; setRead(ids); setTimeout(render, 300); return; }
-  const t = e.target.closest('button,[data-rel]'); if (!t) return;
+  const t = e.target.closest('button,[data-rel],[data-chip]'); if (!t) return; if (t.dataset.chip) e.preventDefault();
   const d = t.dataset;
   if (d.chip) { view.chip = d.chip; view.limit = 120; render(); scrollTo(0, 0); }
   else if (d.rel) {
