@@ -46,48 +46,6 @@
       "type": "auto"
     },
     {
-      "id": "nataliec",
-      "name": "コミックナタリー",
-      "url": "https://news.yahoo.co.jp/rss/media/nataliec/all.xml",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
-      "id": "anmanm",
-      "name": "アニメ！アニメ！",
-      "url": "https://news.yahoo.co.jp/rss/media/anmanmv/all.xml",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
-      "id": "animage",
-      "name": "アニメージュプラス",
-      "url": "https://news.yahoo.co.jp/rss/media/animage/all.xml",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
-      "id": "otakulab",
-      "name": "オタク総研",
-      "url": "https://news.yahoo.co.jp/rss/media/otakulab/all.xml",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
-      "id": "kaiyou",
-      "name": "KAI-YOU",
-      "url": "https://news.yahoo.co.jp/rss/media/kaiyou/all.xml",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
-      "id": "ceek-anime",
-      "name": "ceek「アニメ」",
-      "url": "https://news.ceek.jp/search.cgi?q=%E3%82%A2%E3%83%8B%E3%83%A1&feed=1",
-      "tab": "anime",
-      "type": "auto"
-    },
-    {
       "id": "ceek-politics",
       "name": "政治×時事通信・47NEWS",
       "url": "https://news.ceek.jp/search.cgi?q=category_id%3Apolitics%20site%3Awww.jiji.com%2Cwww.47news.jp&feed=1",
