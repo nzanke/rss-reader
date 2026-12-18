@@ -1,6 +1,7 @@
 /* RSSリーダー：febri-archive・アニメニュース検索と同じ作り（白地・細い罫線・控えめな色） */
 :root{--fg:#1a1a1a;--muted:#6b6b6b;--line:#e3e3e3;--accent:#1f4f8a;--bg:#fff;--pale:#f6f7f8;--star:#b26a00;
-  --sans:"BIZ UDGothic","BIZ UDPGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+  --title:"BIZ UDGothic","BIZ UDPGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
 @media (prefers-color-scheme:dark){:root{--fg:#e8e8e8;--muted:#9a9a9a;--line:#333;--accent:#7fb0ff;--bg:#141414;--pale:#1d1d1d;--star:#f0b050}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
@@ -32,7 +33,7 @@ h3{font-size:14px;margin:18px 0 6px}
 .topics li{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .topics li:first-child{border-top:0}
 .topics .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.topics a{color:var(--fg);text-decoration:none;font-weight:700}
+.topics a{color:var(--fg);text-decoration:none;font-weight:700;font-family:var(--title);font-size:13px}
 .topics a:hover{color:var(--accent)}
 .badge{font-size:11px;padding:0 7px;border-radius:999px;white-space:nowrap;background:var(--pale);color:var(--muted);border:1px solid var(--line);cursor:pointer}
 .badge.hot{color:#b3261e;border-color:#f1c4c0;background:#fdf1f0}
@@ -54,7 +55,7 @@ ul.list{list-style:none;padding:0;margin:0}
 .row .tm{flex:0 0 72px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:22px}
 .row .bd{flex:1;min-width:0}
 .row .ln{display:flex;gap:6px;align-items:center;min-width:0;line-height:22px}
-.row .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none;font-size:15px}
+.row .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none;font-family:var(--title);font-size:13px}
 .row .tt:hover{color:var(--accent);text-decoration:underline}
 .row.read .tt{color:var(--muted)}
 .row.read .fav{opacity:.5}
@@ -67,7 +68,7 @@ ul.list{list-style:none;padding:0;margin:0}
 .ic.on{color:var(--star)}
 .rel{margin:4px 0 2px;padding:0 0 0 10px;border-left:2px solid var(--line);list-style:none;font-size:13px}
 .rel li{padding:2px 0;display:flex;gap:6px;align-items:center;min-width:0}
-.rel a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none}
+.rel a{font-family:var(--title);font-size:12px;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none}
 .rel a:hover{color:var(--accent)}
 .rel .s{flex:0 0 auto;color:var(--muted);font-size:12px}
 .more{display:block;margin:14px auto;}
@@ -92,7 +93,7 @@ ul.list{list-style:none;padding:0;margin:0}
   .row{gap:6px}
   .row .tm{flex-basis:38px;font-size:11px}
   .row .topic,.row .tm .hh{display:none}
-  .row .tt{font-size:14px}
+  .row .tt{font-size:13px}
 }
 .btag{font-size:11px;color:var(--accent)}
 .tagedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;padding:8px;border:1px dashed var(--line);border-radius:8px}
