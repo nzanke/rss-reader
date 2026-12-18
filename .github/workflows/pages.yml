@@ -36,6 +36,9 @@ jobs:
         run: |
           rm -rf _site && mkdir _site
           cp -r site/. _site/
+          # ブラウザが古い CSS・JS を使い続けないよう、読み込みに版（コミット）を付ける
+          v=$(git rev-parse --short HEAD)
+          sed -i "s/style\.css\"/style.css?v=$v\"/; s/app\.js\"/app.js?v=$v\"/" _site/index.html
           cp config.json data/items.json data/status.json _site/
           touch _site/.nojekyll
           cd _site
