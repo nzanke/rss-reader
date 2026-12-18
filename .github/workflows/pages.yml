@@ -30,7 +30,11 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -q -m "新着を更新"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            # 同時に別の更新が入っても、今回取った記事データを優先して取り込む（衝突したまま公開しない）
+            for i in 1 2 3; do
+              if git pull -q --rebase -X theirs; then git push -q && break; else git rebase --abort || true; fi
+              sleep 5
+            done
           fi
       - name: 公開用の枝に送る
         run: |
@@ -40,6 +44,7 @@ jobs:
           v=$(git rev-parse --short HEAD)
           sed -i "s/style\.css\"/style.css?v=$v\"/; s/app\.js\"/app.js?v=$v\"/" _site/index.html
           cp config.json data/items.json data/status.json _site/
+          for f in _site/items.json _site/status.json _site/config.json; do python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || { echo "壊れたデータ $f は公開しない"; exit 1; }; done
           touch _site/.nojekyll
           cd _site
           git init -q -b gh-pages
