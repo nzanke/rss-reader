@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, 'config.json'), encoding='utf-8'))
 ITEMS = os.path.join(HERE, 'data', 'items.json')
 STATUS = os.path.join(HERE, 'data', 'status.json')
+SKIP = os.path.join(HERE, 'data', 'skip.json')   # ジャンルで弾いた記事（開き直さないための記録）
 UA = 'Mozilla/5.0 (compatible; rss-reader; +https://nzanke.github.io/rss-reader/)'
 NOW = int(time.time())
 KEEP = int(CFG.get('keep_days', 14)) * 86400
@@ -192,6 +193,38 @@ def read_feed(f):
         return [], st
 
 
+# ---- 記事ページのジャンル（section を指定した購読先だけ） ----
+def page_section(u):
+    """記事ページの JSON-LD の articleSection か、階層表示（BreadcrumbList）からジャンルを読む。読めなければ None"""
+    try:
+        text, _ = get(u)
+    except Exception:
+        return None
+    for j in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S):
+        try:
+            d = json.loads(j)
+        except Exception:
+            continue
+        for x in (d if isinstance(d, list) else d.get('@graph', [d])):
+            sec = x.get('articleSection') if isinstance(x, dict) else None
+            if sec:
+                return [t.strip() for t in (sec if isinstance(sec, list) else sec.split(',')) if t.strip()]
+    for j in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', text, re.S):
+        try:
+            d = json.loads(j)
+        except Exception:
+            continue
+        for x in (d if isinstance(d, list) else [d]):
+            if isinstance(x, dict) and x.get('@type') == 'BreadcrumbList':
+                names = [e.get('name') or (e.get('item') or {}).get('name') for e in x.get('itemListElement', [])]
+                return [n for n in names if n and n not in ('HOME', 'TOP', 'ホーム', '記事')]
+    m = re.search(r'BreadcrumbList.*?</(?:ol|ul)>', text, re.S)
+    if m:
+        names = [html.unescape(n).strip() for n in re.findall(r'itemprop="name">(.*?)<', m.group(0))]
+        return [n for n in names if n and n not in ('HOME', 'TOP', 'ホーム', '記事')]
+    return []
+
+
 # ---- 同じ話題をまとめる ----
 def norm(t):
     t = unicodedata.normalize('NFKC', t).lower()
@@ -243,6 +276,7 @@ def main():
     old = json.load(open(ITEMS, encoding='utf-8'))['items'] if os.path.exists(ITEMS) else []
     store = {x['id']: x for x in old}
     status = json.load(open(STATUS, encoding='utf-8')) if os.path.exists(STATUS) else {}
+    skip = json.load(open(SKIP, encoding='utf-8')) if os.path.exists(SKIP) else {}
     feeds = CFG['feeds']
     with cf.ThreadPoolExecutor(8) as ex:
         results = list(ex.map(read_feed, feeds))
@@ -255,12 +289,29 @@ def main():
         elif prev.get('last_ok'):
             st['last_ok'] = prev['last_ok']
         added = 0
+        sec = f.get('section')
+        if sec:   # 新しい記事だけページを開いてジャンルを読み、keep に当たらないものは弾く
+            new = [x for x in items if iid(x['u']) not in store and iid(x['u']) not in skip]
+            with cf.ThreadPoolExecutor(5) as ex:
+                gs = dict(zip([iid(x['u']) for x in new], ex.map(lambda x: page_section(x['u']), new)))
+            keep = set(sec.get('keep', []))
+            st['skipped'] = 0
         for x in items:
             i = iid(x['u'])
             if i in store:
                 continue
+            if sec:
+                if i in skip:
+                    continue
+                g = gs.get(i)
+                if g is None:      # ページが読めなかった：次回また試す
+                    continue
+                if not keep & set(g):
+                    skip[i] = NOW; st['skipped'] += 1
+                    continue
+                x['g'] = g
             d = x['d'] if 0 < x['d'] <= NOW + 600 else NOW
-            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {})}
+            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {}), **({'g': x['g']} if x.get('g') else {})}
             added += 1
         st['added'] = added
         status[k] = st
@@ -280,6 +331,8 @@ def main():
     items.sort(key=lambda x: -x['d'])
     json.dump({'updated': NOW, 'items': items}, open(ITEMS, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(status, open(STATUS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    skip = {k: v for k, v in skip.items() if v >= NOW - KEEP - 86400}
+    json.dump(skip, open(SKIP, 'w', encoding='utf-8'), separators=(',', ':'))
     from collections import Counter
     multi = sum(1 for v in Counter(x['c'] for x in items).values() if v > 1)
     print('記事', len(items), '件／まとまった話題', multi, '件')

@@ -1,5 +1,5 @@
 {
-  "_説明": "RSSリーダーの設定。サイトの「設定」タブから編集・保存できる（保存すると30分を待たずに取り直す）。feeds の type は auto（RSSかどうかを自分で判定し、RSSがなければページ内のRSSを探し、それもなければページのリンクを新着として拾う）／rss／page。pattern は page のとき記事リンクだけを拾う正規表現。rules の action は topic（そのタブの話題チップ）／copy（語を含む記事をそのタブにも出す）／star（★注目に集める）／hide（隠す）。",
+  "_説明": "RSSリーダーの設定。サイトの「設定」タブから編集・保存できる（保存すると30分を待たずに取り直す）。feeds の type は auto（RSSかどうかを自分で判定し、RSSがなければページ内のRSSを探し、それもなければページのリンクを新着として拾う）／rss／page。pattern は page のとき記事リンクだけを拾う正規表現。rules の action は topic（そのタブの話題チップ）／copy（語を含む記事をそのタブにも出す）／star（★注目に集める）／hide（隠す）。 section を付けた購読先は、新しい記事のページを開いてジャンル（articleSection・階層表示）を読み、keep のどれかに当たる記事だけを残す。",
   "keep_days": 14,
   "tabs": [
     {
@@ -93,6 +93,18 @@
       "url": "https://note.com/japotify/rss",
       "tab": "blog",
       "type": "auto"
+    },
+    {
+      "id": "animeanime",
+      "name": "アニメ！アニメ！",
+      "url": "https://animeanime.jp/rss20/index.rdf",
+      "tab": "anime",
+      "type": "rss",
+      "section": {
+        "keep": [
+          "アニメ"
+        ]
+      }
     }
   ],
   "rules": [
