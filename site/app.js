@@ -14,7 +14,7 @@ const LS = {
 
 let token = LS.get('token', '');
 let cfg = null, cfgSha = null, items = [], status = {}, updated = 0, catalog = null;
-let S = LS.get('state', { read: {}, later: {} });
+let S = LS.get('state', { read: {}, later: {} }); S.hide ||= {};
 let stateSha = null, dirty = false, saveTimer = null;
 let view = { tab: location.hash.slice(1) || '', chip: 'new', limit: 120, showHidden: false };
 let unreadOnly = LS.get('unreadOnly', false);
@@ -42,19 +42,23 @@ async function putFile(path, ref, data, sha, msg) {
 }
 
 /* ---------- 既読・あとで読む（端末間でそろえる） ---------- */
-// read[id] = 時刻（正：既読、負：未読に戻した）。later[id] = {t,u,s,d,at, del}
+// read[id] = 時刻（正：既読、負：未読に戻した）。hide[id] も同じ形（正：手で非表示、負：戻した）。later[id] = {t,u,s,d,at, del}
 function merge(a, b) {
-  const o = { read: { ...a.read }, later: { ...a.later } };
+  const o = { read: { ...a.read }, hide: { ...(a.hide || {}) }, later: { ...a.later } };
   for (const [k, v] of Object.entries(b.read || {})) if (!(k in o.read) || Math.abs(v) > Math.abs(o.read[k])) o.read[k] = v;
+  for (const [k, v] of Object.entries(b.hide || {})) if (!(k in o.hide) || Math.abs(v) > Math.abs(o.hide[k])) o.hide[k] = v;
   for (const [k, v] of Object.entries(b.later || {})) if (!(k in o.later) || (v.mt || v.at || 0) > (o.later[k].mt || o.later[k].at || 0)) o.later[k] = v;
   return o;
 }
 function prune() {
   const lim = now() - ((cfg?.keep_days || 14) + 7) * 86400;
   for (const [k, v] of Object.entries(S.read)) if (Math.abs(v) < lim) delete S.read[k];
+  for (const [k, v] of Object.entries(S.hide)) if (Math.abs(v) < lim) delete S.hide[k];
   for (const [k, v] of Object.entries(S.later)) if (v.del && v.at < now() - 30 * 86400) delete S.later[k];
 }
 const isRead = id => (S.read[id] || 0) > 0;
+const isHid = id => (S.hide[id] || 0) > 0;
+function setHide(ids, v = true) { const t = now(); for (const id of ids) S.hide[id] = v ? t : -t; changed(); classify(); render(); toast(v ? '非表示にしました（「隠した記事を表示」で戻せます）' : '表示に戻しました'); }
 function setRead(ids, v = true) { const t = now(); for (const id of ids) S.read[id] = v ? t : -t; changed(); }
 function changed() { LS.set('state', S); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(pushState, 2500); }
 async function pullState() {
@@ -95,7 +99,7 @@ function classify() {
     it.n = nz(it.t);
     it.src = it.s || f?.name || '';
     it.tabs = new Set(f ? [f.tab] : []);
-    it.topics = []; it.stars = []; it.hidden = false;
+    it.topics = []; it.stars = []; it.hidden = isHid(it.id);
     for (const r of rules) {
       if (!r.hit(it.n) || r.miss(it.n)) continue;
       if (r.action === 'copy' && r.tab) it.tabs.add(r.tab);
@@ -246,7 +250,7 @@ function row(g) {
     <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
       <span class="meta">${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>
-    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button><button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button></span></li>`;
+    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button><button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button>${g.members.some(x => isHid(x.id)) ? `<button class="ic" data-unhide="${esc(g.c)}" title="表示に戻す">↺</button>` : `<button class="ic" data-hide="${esc(g.c)}" title="このタブの記事ではないので非表示にする（x）">×</button>`}</span></li>`;
 }
 function relList(c) {
   return `<ul class="rel">${clusters[c].filter(x => !x.hidden).map(x => `<li>${fav(x.u, x.src, x.h)}<a href="${esc(x.u)}" target="_blank" rel="noopener" data-openid="${esc(x.id)}" title="${esc(x.src)}">${esc(x.t)}</a><span class="s">${tm(x.d)}</span></li>`).join('')}</ul>`;
@@ -311,6 +315,8 @@ document.addEventListener('click', e => {
   if (a) { const ids = a.dataset.open ? clusters[a.dataset.open].map(x => x.id) : [a.dataset.openid]; setRead(ids); setTimeout(render, 300); return; }
   const t = e.target.closest('button,[data-rel],[data-chip]'); if (!t) return; if (t.dataset.chip) e.preventDefault();
   const d = t.dataset;
+  if (d.hide) { setHide(clusters[d.hide].map(x => x.id), true); return; }
+  if (d.unhide) { setHide(clusters[d.unhide].map(x => x.id), false); return; }
   if (d.chip) { view.chip = d.chip; view.limit = 120; render(); scrollTo(0, 0); }
   else if (d.rel) {
     const li = t.closest('li'), box = li.querySelector('.relbox');
@@ -354,6 +360,7 @@ document.addEventListener('keydown', e => {
     if (k === 'o' || k === 'Enter' || k === 'v') { r.querySelector('.tt').click(); e.preventDefault(); }
     else if (k === 's') toggleLater(r.dataset.id);
     else if (k === 'm') r.querySelector('[data-toggle]').click();
+    else if (k === 'x') r.querySelector('[data-hide],[data-unhide]')?.click();
   }
 });
 

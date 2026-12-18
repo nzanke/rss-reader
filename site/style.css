@@ -111,3 +111,5 @@ ul.list>.row.sel{background:#14385c;box-shadow:inset 3px 0 0 var(--accent)}
 .tagedit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;padding:8px;border:1px dashed var(--line);border-radius:8px}
 .tagedit input{flex:1 1 140px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
 .bq{flex:1 1 220px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg);font-size:14px}
+.row .ic[data-hide]{opacity:.45}
+.row:hover .ic[data-hide]{opacity:1}
