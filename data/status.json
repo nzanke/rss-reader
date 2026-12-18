@@ -1,1 +1,92 @@
-{"yahoo-top":{"at":1797571947,"ok":true,"mode":"rss","n":8,"fails":0,"last_ok":1797571947,"added":5},"nhk-top":{"at":1797571947,"ok":true,"mode":"rss","n":7,"fails":0,"last_ok":1797571947,"added":0},"yahoo-domestic":{"at":1797571947,"ok":true,"mode":"rss","n":8,"fails":0,"last_ok":1797571947,"added":0},"ceek-politics":{"at":1797571947,"ok":true,"mode":"rss","n":100,"fails":0,"last_ok":1797571947,"added":0},"nhk-politics":{"at":1797571947,"ok":true,"mode":"rss","n":120,"fails":0,"last_ok":1797571947,"added":0},"seijiyama":{"at":1797571947,"ok":true,"mode":"rss","n":4,"fails":0,"last_ok":1797571947,"added":0},"chibatopi":{"at":1797571947,"ok":true,"mode":"rss","n":46,"fails":0,"last_ok":1797571947,"added":0},"chibatele":{"at":1797571947,"ok":true,"mode":"rss","n":50,"fails":0,"last_ok":1797571947,"added":4},"gnews-chiba":{"at":1797571947,"ok":true,"mode":"rss","n":103,"fails":0,"last_ok":1797571947,"added":19},"note-japotify":{"at":1797571947,"ok":true,"mode":"rss","n":25,"fails":0,"last_ok":1797571947,"added":0}}
+{
+ "yahoo-top": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 8,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "nhk-top": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 7,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "yahoo-domestic": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 8,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "ceek-politics": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 100,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "nhk-politics": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 120,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "seijiyama": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 4,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "chibatopi": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 46,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "chibatele": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 50,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ },
+ "gnews-chiba": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 103,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 9
+ },
+ "note-japotify": {
+  "at": 1797572065,
+  "ok": true,
+  "mode": "rss",
+  "n": 25,
+  "fails": 0,
+  "last_ok": 1797572065,
+  "added": 0
+ }
+}
