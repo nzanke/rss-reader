@@ -105,6 +105,18 @@
           "アニメ"
         ]
       }
+    },
+    {
+      "id": "mantan",
+      "name": "MANTANWEB",
+      "url": "https://mantan-web.jp/index.rss",
+      "tab": "anime",
+      "type": "rss",
+      "section": {
+        "keep": [
+          "アニメ"
+        ]
+      }
     }
   ],
   "rules": [
