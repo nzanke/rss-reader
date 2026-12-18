@@ -197,7 +197,7 @@ def parse_newsall(text):
             d, nt = NOW, 0
         else:
             d, nt = int(datetime.datetime.strptime(x['d'] + ' 12:00', '%Y-%m-%d %H:%M').replace(tzinfo=jst).timestamp()), 1
-        out.append({'u': x['u'], 't': x['t'], 'd': d, 's': x.get('s', ''), **({'g': x['g']} if x.get('g') else {}), **({'nt': 1} if nt else {})})
+        out.append({'u': x['u'], 't': x['t'], 'd': d, 's': x.get('s', ''), **({'g': x['g']} if x.get('g') else {}), **({'n': x['n']} if x.get('n') else {}), **({'nt': 1} if nt else {})})
     return out
 
 
@@ -358,7 +358,7 @@ def main():
                     continue
                 x['g'] = g
             d = x['d'] if 0 < x['d'] <= NOW + 600 else NOW
-            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {}), **({'g': x['g']} if x.get('g') else {}), **({'nt': 1} if x.get('nt') else {})}
+            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {}), **({'g': x['g']} if x.get('g') else {}), **({'n': x['n']} if x.get('n') else {}), **({'nt': 1} if x.get('nt') else {})}
             added += 1
         st['added'] = added
         status[k] = st

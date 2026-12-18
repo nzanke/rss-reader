@@ -98,6 +98,7 @@ function classify() {
     const f = feedMap[it.f];
     it.n = nz(it.t);
     it.src = it.s || f?.name || '';
+    if (it.g) it.g = [...new Set(it.g.map(g => g === 'エンタメ' || g === 'IT' ? 'エンタメ・IT' : g))];   // エンタメとITは1つにまとめる
     it.tabs = new Set(f ? [f.tab] : []);
     it.topics = []; it.stars = []; it.hidden = isHid(it.id);
     for (const r of rules) {
@@ -112,6 +113,19 @@ function classify() {
       if (r.action === 'topic' && inScope) it.topics.push(r.name);
     }
     (clusters[it.c] ||= []).push(it);
+  }
+  // 同じ日で作品名（n、アニメニュース検索が見出しから読み取ったキーワード）が同じ記事は、1行に折り畳む（同じまとまりにする）
+  const day = d => new Date(d * 1000).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' });
+  const byN = {}, to = {};
+  const root = c => { while (to[c]) c = to[c]; return c; };   // 合流したまとまりは合流先をたどる
+  for (const it of items) {
+    if (!it.n) continue;
+    const k = day(it.d) + '|' + nz(it.n);
+    if (!byN[k]) { byN[k] = it.c; continue; }
+    const c0 = root(byN[k]), c1 = root(it.c);
+    if (c0 === c1) continue;
+    for (const x of clusters[c1] || []) { x.c = c0; clusters[c0].push(x); }
+    delete clusters[c1]; to[c1] = c0;
   }
   for (const c of Object.values(clusters)) c.sort((a, b) => a.d - b.d);
   learnedHost = {};
@@ -195,7 +209,7 @@ function render() {
   renderTab();
 }
 
-const GORDER = ['エンタメ', '訃報・人事', '社会', '経済', 'IT', '国際', '中国・韓国', '政治', '地方・地域', 'サイエンス', 'スポーツ', 'その他'];   // アニメニュース検索の groups の順
+const GORDER = ['エンタメ・IT', '訃報・人事', '社会', '経済', '国際', '中国・韓国', '政治', '地方・地域', 'サイエンス', 'スポーツ', 'その他'];   // アニメニュース検索の groups の順
 function renderTab() {
   const tab = view.tab, isFirst = tab === cfg.tabs[0]?.id;
   const all = items.filter(it => inView(it, tab));
@@ -255,7 +269,7 @@ function row(g) {
   return `<li class="row ${read ? 'read' : ''}" data-c="${esc(g.c)}" data-id="${esc(it.id)}">
     <span class="tm">${tmRow(g.last, g.members.every(x => x.nt))}</span>${fav(it.u, it.src, it.h)}
     <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
-      <span class="meta">${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
+      <span class="meta">${it.topics.filter(t => view.chip !== 't:' + t).map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>
     <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button>${g.members.some(x => isHid(x.id)) ? `<button class="ic" data-unhide="${esc(g.c)}" title="表示に戻す">↺</button>` : `<button class="ic" data-hide="${esc(g.c)}" title="このタブの記事ではないので非表示にする（x）">×</button>`}</span></li>`;
 }
