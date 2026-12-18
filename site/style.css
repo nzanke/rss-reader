@@ -113,3 +113,11 @@ ul.list>.row.sel{background:#14385c;box-shadow:inset 3px 0 0 var(--accent)}
 .bq{flex:1 1 220px;min-width:0;border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg);font-size:14px}
 .row .ic[data-hide]{opacity:.45}
 .row:hover .ic[data-hide]{opacity:1}
+/* 主要のタブ：2列（スマホは1列） */
+@media (min-width:760px){
+  ul.list.two{display:grid;grid-template-columns:1fr 1fr}
+  ul.list.two>.row{min-width:0}
+  ul.list.two>.row:nth-child(even){border-left:1px solid var(--line)}
+  ul.list.two>.row:nth-child(odd){background:none}
+  ul.list.two>.row:nth-child(4n+1),ul.list.two>.row:nth-child(4n+2){background:var(--pale)}
+}

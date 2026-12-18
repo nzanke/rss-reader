@@ -217,7 +217,7 @@ function renderTab() {
 
   let h = '';
   // トピックス（Yahoo!ニュースのように、いま多くの媒体が報じている話題を8本）
-  if (view.chip === 'new' && tab !== '_star') {
+  if (view.chip === 'new' && tab !== '_star' && !isFirst) {   // 主要のタブは見出し自体がトピックスなので出さない
     const pool = (isFirst ? items : vis).filter(it => !it.hidden && it.d > now() - 86400);
     const tg = groupsFor(pool).map(g => ({ ...g, srcN: sourcesOf(g.c) }));
     const top = tg.filter(g => g.srcN >= 2).sort((a, b) => b.srcN - a.srcN || b.last - a.last).slice(0, 8);
@@ -230,7 +230,7 @@ function renderTab() {
     <span class="sp"></span><button class="btn sm" id="readAll">表示中を既読にする</button></div>`;
   if (tab === '_star' && !cfg.rules.some(r => r.action === 'star')) h += `<p class="empty">「設定」→「キーワードのルール」で、動作を「★注目」にしたルールを作ると、その語を含む記事がここに集まります。</p>`;
   else if (!groups.length) h += `<p class="empty">${unreadOnly ? '未読の記事はありません。' : '記事はまだありません（購読先を追加すると、数分後に届きます）。'}</p>`;
-  h += `<ul class="list">${groups.slice(0, view.limit).map(g => row(g)).join('')}</ul>`;
+  h += `<ul class="list${isFirst ? ' two' : ''}">${groups.slice(0, view.limit).map(g => row(g)).join('')}</ul>`;   // 主要は2列
   if (groups.length > view.limit) h += `<button class="btn more" id="more">さらに表示（残り${groups.length - view.limit}件）</button>`;
   $('#main').innerHTML = h;
   $('#main').dataset.ids = JSON.stringify(groups.slice(0, view.limit).flatMap(g => g.members.map(m => m.id)));
