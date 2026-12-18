@@ -100,13 +100,15 @@ def parse_feed(text, base):
             continue
         d = pdate(tag(b, 'pubDate') or tag(b, 'dc:date') or tag(b, 'published') or tag(b, 'updated'))
         s = tag(b, 'source')
+        sm = re.search(r'<source\b[^>]*\burl=["\']([^"\']+)', b, re.I)   # Googleニュースの元媒体（ファビコン用）
+        h = urlsplit(html.unescape(sm.group(1))).hostname or '' if sm else ''
         m = re.match(r'(.*\S)\s+-\s+([^-]{1,30})$', t) if 'news.google.' in base else None   # Googleニュース「見出し - 媒体名」
         if m:
             t, s = m.group(1), s or m.group(2)
         if 'ceek.jp' in base or 'news.yahoo.co.jp/rss/media' in base:   # 「見出し（媒体名）」
             t, s2 = split_src(t)
             s = s2 or s
-        out.append({'u': urljoin(base, u), 't': t, 'd': d, 's': s})
+        out.append({'u': urljoin(base, u), 't': t, 'd': d, 's': s, **({'h': h} if h else {})})
     return out
 
 
@@ -258,7 +260,7 @@ def main():
             if i in store:
                 continue
             d = x['d'] if 0 < x['d'] <= NOW + 600 else NOW
-            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW}
+            store[i] = {'id': i, 'f': k, 't': x['t'], 'u': x['u'], 's': x['s'], 'd': min(d, NOW), 'seen': NOW, **({'h': x['h']} if x.get('h') else {})}
             added += 1
         st['added'] = added
         status[k] = st

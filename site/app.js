@@ -110,6 +110,24 @@ function classify() {
     (clusters[it.c] ||= []).push(it);
   }
   for (const c of Object.values(clusters)) c.sort((a, b) => a.d - b.d);
+  learnedHost = {};
+  for (const it of items) { const h = it.h || hostOf(it.u); if (it.s && h && !AGG.test(h) && !learnedHost[it.s]) learnedHost[it.s] = h; }
+}
+/* 媒体のファビコン：記事のドメイン → 媒体名から引く（Yahoo!・Googleニュース経由の記事） */
+const AGG = /(^|\.)(news\.yahoo\.co\.jp|news\.google\.com)$/;
+const NAME_HOST = { 'コミックナタリー': 'natalie.mu', 'アニメ！アニメ！': 'animeanime.jp', 'アニメージュプラス': 'animageplus.jp', '千葉日報オンライン': 'www.chibanippo.co.jp', 'チバテレ': 'www.chiba-tv.com', '千葉テレビ放送株式会社': 'www.chiba-tv.com', 'KAI-YOU': 'kai-you.net', '政治山': 'seijiyama.jp', 'Yahoo!ニュース': 'news.yahoo.co.jp', 'TBS NEWS DIG': 'newsdig.tbs.co.jp', 'FNNプライムオンライン': 'www.fnn.jp', '朝日新聞': 'www.asahi.com', '産経ニュース': 'www.sankei.com', '毎日新聞': 'mainichi.jp', '読売新聞': 'www.yomiuri.co.jp', '東京新聞': 'www.tokyo-np.co.jp', '日本経済新聞': 'www.nikkei.com', 'NHKニュース': 'news.web.nhk', 'NHK': 'news.web.nhk', '時事ドットコム': 'www.jiji.com', '47NEWS': 'www.47news.jp', 'テレ朝NEWS': 'news.tv-asahi.co.jp', '日テレNEWS NNN': 'news.ntv.co.jp', 'PR TIMES': 'prtimes.jp', 'ｄメニューニュース': 'topics.smt.docomo.ne.jp', 'Infoseek': 'news.infoseek.co.jp', 'ニコニコニュース': 'news.nicovideo.jp', 'ライブドアニュース': 'news.livedoor.com', 'au Webポータル': 'article.auone.jp', '千葉県公式ホームページ': 'www.pref.chiba.lg.jp', '選挙ドットコム': 'go2senkyo.com', '西日本新聞me': 'www.nishinippon.co.jp' };
+let learnedHost = {};
+function hostOf(u) { try { return new URL(u).hostname; } catch { return ''; } }
+function favHost(u, src, h) {
+  if (h) return h;
+  const host = hostOf(u);
+  if (host && !AGG.test(host)) return host;
+  if (/^[\w-]+(\.[\w-]+)+$/.test(src || '')) return src;   // 媒体名がドメインのもの（rakumachi.jp など）
+  return learnedHost[src] || NAME_HOST[src] || host;
+}
+function fav(u, src, h) {
+  const d = favHost(u, src, h);
+  return `<img class="fav" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=32" alt="" width="16" height="16" loading="lazy" title="${esc(src || d)}">`;
 }
 function sourcesOf(c) { return new Set(clusters[c].filter(x => !x.hidden).map(x => x.src)).size; }
 
@@ -121,6 +139,10 @@ function tm(d) {
   const hm = x.toLocaleTimeString('ja-JP', { ...TZ, hour: '2-digit', minute: '2-digit' });
   if (day === today) return hm;
   return x.toLocaleDateString('ja-JP', { ...TZ, month: 'numeric', day: 'numeric' }) + ' ' + hm;
+}
+function tmRow(d) {   // 一覧の時刻：スマホでは前日以前を日付だけにする
+  const x = tm(d), i = x.indexOf(' ');
+  return i < 0 ? x : `${x.slice(0, i)}<span class="hh">${x.slice(i)}</span>`;
 }
 function toast(s) { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); }
 
@@ -206,25 +228,22 @@ function renderTab() {
 }
 function topicRow(g) {
   const n = g.srcN;
-  return `<li data-c="${esc(g.c)}"><span class="t"><a href="${esc(g.rep.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}">${esc(g.rep.t)}</a></span>
-    ${n >= 2 ? `<span class="badge ${n >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">${n}媒体</span>` : `<span class="badge">${esc(g.rep.src)}</span>`}</li>`;
+  return `<li data-c="${esc(g.c)}">${fav(g.rep.u, g.rep.src, g.rep.h)}<span class="t"><a href="${esc(g.rep.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}">${esc(g.rep.t)}</a></span>
+    ${n >= 2 ? `<span class="badge ${n >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">${n}媒体</span>` : ''}</li>`;
 }
 function row(g) {
   const it = g.rep, others = clusters[g.c].filter(x => x !== it && !x.hidden);
   const read = groupRead(g), saved = S.later[it.id] && !S.later[it.id].del;
   const srcN = sourcesOf(g.c);
   return `<li class="row ${read ? 'read' : ''}" data-c="${esc(g.c)}" data-id="${esc(it.id)}">
-    <span class="tm">${tm(g.last)}</span>
-    <div class="bd"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
-      <div class="meta"><span>${esc(it.src)}</span>${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}
-        ${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連 ${others.length}件</span>` : ''}
-        ${saved ? tagView(it.id) : ''}</div>
+    <span class="tm">${tmRow(g.last)}</span>${fav(it.u, it.src, it.h)}
+    <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
+      <span class="meta">${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>
-    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button>
-      <button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button></span></li>`;
+    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button><button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button></span></li>`;
 }
 function relList(c) {
-  return `<ul class="rel">${clusters[c].filter(x => !x.hidden).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener" data-openid="${esc(x.id)}">${esc(x.t)}</a><span class="s">${esc(x.src)}・${tm(x.d)}</span></li>`).join('')}</ul>`;
+  return `<ul class="rel">${clusters[c].filter(x => !x.hidden).map(x => `<li>${fav(x.u, x.src, x.h)}<a href="${esc(x.u)}" target="_blank" rel="noopener" data-openid="${esc(x.id)}" title="${esc(x.src)}">${esc(x.t)}</a><span class="s">${tm(x.d)}</span></li>`).join('')}</ul>`;
 }
 
 function allTags() {
@@ -234,7 +253,7 @@ function allTags() {
 }
 function tagView(id) {
   const v = S.later[id];
-  return `${(v.tags || []).map(t => `<span class="btag">#${esc(t)}</span>`).join('')}<button class="badge" data-tagedit="${esc(id)}">${(v.tags || []).length ? 'タグを編集' : '＋タグ'}</button>`;
+  return `${(v.tags || []).map(t => `<span class="btag">#${esc(t)}</span>`).join('')}<button class="badge" data-tagedit="${esc(id)}">${(v.tags || []).length ? '編集' : '＋タグ'}</button>`;
 }
 function tagEditor(id) {
   const cur = new Set(S.later[id]?.tags || []);
@@ -266,8 +285,8 @@ function renderLater() {
   if (q) L = L.filter(([, v]) => nz(v.t + ' ' + v.s + ' ' + (v.tags || []).join(' ')).includes(q));
   $('#main').innerHTML = `<div class="chips">${chips.map(c => `<button class="chip ${c.k === view.chip ? 'on' : ''}" data-chip="${esc(c.k)}">${esc(c.name)}<span class="c">${c.n}</span></button>`).join('')}</div>
     <div class="bar"><input type="search" id="bq" class="bq" placeholder="ブックマークを検索（見出し・媒体・タグ）" value="${esc(view.bq || '')}"><span>${L.length}件</span></div>` +
-    (L.length ? `<ul class="list">${L.map(([id, v]) => `<li class="row" data-id="${esc(id)}"><span class="tm">${tm(v.d)}</span><div class="bd"><a class="tt" href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.t)}</a>
-      <div class="meta"><span>${esc(v.s)}・${tm(v.at)}に保存</span>${tagView(id)}</div><div class="tebox"></div></div>
+    (L.length ? `<ul class="list">${L.map(([id, v]) => `<li class="row" data-id="${esc(id)}"><span class="tm">${tmRow(v.d)}</span>${fav(v.u, v.s, v.h)}<div class="bd"><div class="ln"><a class="tt" href="${esc(v.u)}" target="_blank" rel="noopener" title="${esc(v.t)}（${esc(v.s)}・${tm(v.at)}に保存）">${esc(v.t)}</a>
+      <span class="meta">${tagView(id)}</span></div><div class="tebox"></div></div>
       <span class="acts"><button class="btn sm" data-unlater="${esc(id)}">外す</button></span></li>`).join('')}</ul>`
       : `<p class="empty">${Object.values(S.later).some(v => !v.del) ? '当てはまるブックマークはありません。' : '一覧の □ を押すとブックマークされ、タグを付けて分類できます（記事が一覧から消えたあとも残ります）。'}</p>`);
 }
@@ -276,7 +295,7 @@ function toggleLater(id) {
   const it = items.find(x => x.id === id);
   const cur = S.later[id];
   if (cur && !cur.del) S.later[id] = { ...cur, del: true, at: now() };
-  else if (it) { S.later[id] = { t: it.t, u: it.u, s: it.src, d: it.d, at: now(), tags: [] }; changed(); render(); openTagEditor(id); return; }
+  else if (it) { S.later[id] = { t: it.t, u: it.u, s: it.src, ...(it.h ? { h: it.h } : {}), d: it.d, at: now(), tags: [] }; changed(); render(); openTagEditor(id); return; }
   changed(); render();
 }
 

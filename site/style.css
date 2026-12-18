@@ -29,9 +29,9 @@ h3{font-size:14px;margin:18px 0 6px}
 .topics{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 18px}
 .topics h2{margin:0 0 4px;font-size:14px}
 .topics ol{margin:0;padding:0;list-style:none}
-.topics li{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:baseline}
+.topics li{padding:5px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .topics li:first-child{border-top:0}
-.topics .t{flex:1;min-width:0}
+.topics .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .topics a{color:var(--fg);text-decoration:none;font-weight:700}
 .topics a:hover{color:var(--accent)}
 .badge{font-size:11px;padding:0 7px;border-radius:999px;white-space:nowrap;background:var(--pale);color:var(--muted);border:1px solid var(--line);cursor:pointer}
@@ -45,27 +45,31 @@ h3{font-size:14px;margin:18px 0 6px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:2px 0 6px}
 .bar label{display:flex;gap:4px;align-items:center;cursor:pointer}
 .bar .sp{flex:1}
-/* 一覧 */
+/* 一覧（一記事一行） */
 ul.list{list-style:none;padding:0;margin:0}
-.row{padding:8px 6px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline}
+.fav{width:16px;height:16px;flex:0 0 16px;border-radius:3px;align-self:center}
+.row{padding:6px 4px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+.row>.fav{margin-top:3px}
 .row.sel{background:var(--pale);box-shadow:inset 3px 0 0 var(--accent)}
-.row .tm{flex:0 0 72px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .tm{flex:0 0 72px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:22px}
 .row .bd{flex:1;min-width:0}
-.row .tt{color:var(--fg);text-decoration:none;font-size:15px}
+.row .ln{display:flex;gap:6px;align-items:center;min-width:0;line-height:22px}
+.row .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none;font-size:15px}
 .row .tt:hover{color:var(--accent);text-decoration:underline}
 .row.read .tt{color:var(--muted)}
-.row .meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.row.read .fav{opacity:.5}
+.row .meta{flex:0 0 auto;font-size:12px;color:var(--muted);display:flex;gap:4px;align-items:center;white-space:nowrap}
 .row .star{color:var(--star);font-weight:700}
 .row .topic{font-size:11px;padding:0 6px;border-radius:4px;background:var(--pale);border:1px solid var(--line)}
-.row .acts{flex:0 0 auto;display:flex;gap:2px}
+.row .acts{flex:0 0 auto;display:flex;gap:2px;line-height:22px}
 .ic{border:0;background:none;cursor:pointer;color:var(--muted);font-size:16px;padding:0 4px;line-height:1}
 .ic:hover{color:var(--accent)}
 .ic.on{color:var(--star)}
-.rel{margin:6px 0 0;padding:0 0 0 10px;border-left:2px solid var(--line);list-style:none;font-size:13px}
-.rel li{padding:2px 0}
-.rel a{color:var(--fg);text-decoration:none}
+.rel{margin:4px 0 2px;padding:0 0 0 10px;border-left:2px solid var(--line);list-style:none;font-size:13px}
+.rel li{padding:2px 0;display:flex;gap:6px;align-items:center;min-width:0}
+.rel a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--fg);text-decoration:none}
 .rel a:hover{color:var(--accent)}
-.rel .s{color:var(--muted);font-size:12px;margin-left:6px}
+.rel .s{flex:0 0 auto;color:var(--muted);font-size:12px}
 .more{display:block;margin:14px auto;}
 .empty{color:var(--muted);font-size:14px;padding:20px 0}
 /* 設定 */
@@ -85,7 +89,9 @@ ul.list{list-style:none;padding:0;margin:0}
 .cat .g{font-size:11px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:13px;z-index:9;max-width:90vw}
 @media (max-width:600px){
-  .row .tm{flex-basis:44px;font-size:11px}
+  .row{gap:6px}
+  .row .tm{flex-basis:38px;font-size:11px}
+  .row .topic,.row .tm .hh{display:none}
   .row .tt{font-size:14px}
 }
 .btag{font-size:11px;color:var(--accent)}
