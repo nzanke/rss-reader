@@ -142,7 +142,7 @@ def discover(text, base):
 
 def parse_page(text, base, pattern):
     host = urlsplit(base).netloc
-    seen, out = set(), []
+    seen, out = {}, []
     for m in re.finditer(r'<a\b([^>]*)>(.*?)</a>', text, re.S | re.I):
         h = re.search(r'href\s*=\s*["\']([^"\'#]+)', m.group(1))
         if not h:
@@ -159,11 +159,29 @@ def parse_page(text, base, pattern):
                 continue
         hd = re.search(r'<(h[1-4])\b[^>]*>(.*?)</\1>', m.group(2), re.S | re.I) or re.search(r'class=["\'][^"\']*\btitle\b[^"\']*["\'][^>]*>(.*?)</', m.group(2), re.S | re.I)
         t = clean(hd.group(hd.lastindex) if hd else m.group(2))   # カードの中に見出しの欄があればそれだけ使う（リード文を混ぜない）
-        if len(t) < (6 if pattern else 14) or canon(u) in seen:
+        if len(t) < (6 if pattern else 14):
             continue
-        seen.add(canon(u))
-        out.append({'u': u, 't': t[:200], 'd': 0, 's': ''})
+        k = canon(u)
+        if k in seen:   # 同じ記事のリンクが何度か出てくるときは、いちばん長い見出しを使う（「…」で縮めた欄を避ける）
+            if len(t) > len(seen[k]['t']):
+                seen[k]['t'] = t[:200]
+            continue
+        seen[k] = {'u': u, 't': t[:200], 'd': 0, 's': ''}
+        out.append(seen[k])
     return out[:120]
+
+
+CUT = re.compile(r'(\.\.\.|…|‥)\s*$')
+
+
+def page_title(u):
+    """記事ページの og:title（なければ <title>）。読めなければ None"""
+    try:
+        text, _ = get(u)
+    except Exception:
+        return None
+    m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)', text) or re.search(r'<title>(.*?)</title>', text, re.S)
+    return clean(m.group(1)) if m else None
 
 
 def read_feed(f):
@@ -297,6 +315,12 @@ def main():
                 gs = dict(zip([iid(x['u']) for x in new], ex.map(lambda x: page_section(x['u']), new)))
             keep = set(sec.get('keep', []))
             st['skipped'] = 0
+        cut = [x for x in items if iid(x['u']) not in store and CUT.search(x['t'])][:20]
+        if cut:   # 見出しが「…」で縮められている新着は、記事ページから完全な見出しを取る
+            with cf.ThreadPoolExecutor(5) as ex:
+                for x, t in zip(cut, ex.map(lambda x: page_title(x['u']), cut)):
+                    if t:
+                        x['t'] = t[:200]
         for x in items:
             i = iid(x['u'])
             if i in store:
