@@ -250,7 +250,7 @@ function row(g) {
     <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
       <span class="meta">${it.topics.map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>
-    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button><button class="ic" data-toggle="${esc(g.c)}" title="既読／未読（m）">${read ? '○' : '●'}</button>${g.members.some(x => isHid(x.id)) ? `<button class="ic" data-unhide="${esc(g.c)}" title="表示に戻す">↺</button>` : `<button class="ic" data-hide="${esc(g.c)}" title="このタブの記事ではないので非表示にする（x）">×</button>`}</span></li>`;
+    <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button>${g.members.some(x => isHid(x.id)) ? `<button class="ic" data-unhide="${esc(g.c)}" title="表示に戻す">↺</button>` : `<button class="ic" data-hide="${esc(g.c)}" title="このタブの記事ではないので非表示にする（x）">×</button>`}</span></li>`;
 }
 function relList(c) {
   return `<ul class="rel">${clusters[c].filter(x => !x.hidden).map(x => `<li>${fav(x.u, x.src, x.h)}<a href="${esc(x.u)}" target="_blank" rel="noopener" data-openid="${esc(x.id)}" title="${esc(x.src)}">${esc(x.t)}</a><span class="s">${tm(x.d)}</span></li>`).join('')}</ul>`;
@@ -359,7 +359,7 @@ document.addEventListener('keydown', e => {
     const r = rows[sel];
     if (k === 'o' || k === 'Enter' || k === 'v') { r.querySelector('.tt').click(); e.preventDefault(); }
     else if (k === 's') toggleLater(r.dataset.id);
-    else if (k === 'm') r.querySelector('[data-toggle]').click();
+    else if (k === 'm') { const ids = clusters[r.dataset.c].map(x => x.id); setRead(ids, !ids.every(isRead)); render(); }
     else if (k === 'x') r.querySelector('[data-hide],[data-unhide]')?.click();
   }
 });
