@@ -1,102 +1,102 @@
 {
  "yahoo-top": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1797572375,
-  "added": 0
+  "last_ok": 1797572856,
+  "added": 2
  },
  "nhk-top": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 7,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "yahoo-domestic": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1797572375,
-  "added": 0
+  "last_ok": 1797572856,
+  "added": 1
  },
  "ceek-politics": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 100,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "nhk-politics": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 120,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "seijiyama": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 4,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "chibatopi": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 46,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "chibatele": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 1
  },
  "gnews-chiba": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
-  "n": 110,
+  "n": 108,
   "fails": 0,
-  "last_ok": 1797572375,
-  "added": 9
+  "last_ok": 1797572856,
+  "added": 8
  },
  "note-japotify": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 25,
   "fails": 0,
-  "last_ok": 1797572375,
+  "last_ok": 1797572856,
   "added": 0
  },
  "animeanime": {
-  "at": 1797572375,
+  "at": 1797572856,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1797572375,
-  "skipped": 35,
-  "added": 15
+  "last_ok": 1797572856,
+  "skipped": 0,
+  "added": 0
  }
 }
