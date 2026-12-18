@@ -269,7 +269,7 @@ function row(g) {
   return `<li class="row ${read ? 'read' : ''}" data-c="${esc(g.c)}" data-id="${esc(it.id)}">
     <span class="tm">${tmRow(g.last, g.members.every(x => x.nt))}</span>${fav(it.u, it.src, it.h)}
     <div class="bd"><div class="ln"><a class="tt" href="${esc(it.u)}" target="_blank" rel="noopener" data-open="${esc(g.c)}" title="${esc(it.t)}">${it.stars.length ? '<span class="star">★</span> ' : ''}${esc(it.t)}</a>
-      <span class="meta">${it.topics.filter(t => view.chip !== 't:' + t).map(t => `<span class="topic">${esc(t)}</span>`).join('')}${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
+      <span class="meta">${others.length ? `<span class="badge ${srcN >= 4 ? 'hot' : ''}" data-rel="${esc(g.c)}">関連${others.length}</span>` : ''}${saved ? tagView(it.id) : ''}</span></div>
       <div class="relbox"></div><div class="tebox"></div></div>
     <span class="acts"><button class="ic ${saved ? 'on' : ''}" data-later="${esc(it.id)}" title="ブックマーク（s）">${saved ? '■' : '□'}</button>${g.members.some(x => isHid(x.id)) ? `<button class="ic" data-unhide="${esc(g.c)}" title="表示に戻す">↺</button>` : `<button class="ic" data-hide="${esc(g.c)}" title="このタブの記事ではないので非表示にする（x）">×</button>`}</span></li>`;
 }
