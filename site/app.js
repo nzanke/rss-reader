@@ -195,6 +195,7 @@ function render() {
   renderTab();
 }
 
+const GORDER = ['エンタメ', '訃報・人事', '社会', '経済', 'IT', '国際', '中国・韓国', '政治', '地方・地域', 'サイエンス', 'スポーツ', 'その他'];   // アニメニュース検索の groups の順
 function renderTab() {
   const tab = view.tab, isFirst = tab === cfg.tabs[0]?.id;
   const all = items.filter(it => inView(it, tab));
@@ -207,11 +208,16 @@ function renderTab() {
     for (const t of (tab === '_star' ? it.stars : it.topics)) tcount[t] = (tcount[t] || 0) + 1;
     if (feedMap[it.f]?.tab === tab) fcount[it.f] = (fcount[it.f] || 0) + 1;
   }
+  // 記事にカテゴリ（g、アニメニュース検索の分類）があれば、それを小カテゴリにする（アニメニュース検索の並び順）
+  const gcount = {};
+  for (const it of vis) for (const g of it.g || []) gcount[g] = (gcount[g] || 0) + 1;
+  for (const g of [...GORDER.filter(x => gcount[x]), ...Object.keys(gcount).filter(x => !GORDER.includes(x))]) chips.push({ k: 'g:' + g, name: g, n: gcount[g] });
   for (const [t, n] of Object.entries(tcount)) chips.push({ k: 't:' + t, name: t, n });
   for (const f of cfg.feeds) if (fcount[f.id]) chips.push({ k: 'f:' + f.id, name: f.name, n: fcount[f.id] });
   if (!chips.some(c => c.k === view.chip)) view.chip = 'new';
   let list = vis;
   if (view.chip.startsWith('t:')) { const t = view.chip.slice(2); list = vis.filter(it => (tab === '_star' ? it.stars : it.topics).includes(t)); }
+  if (view.chip.startsWith('g:')) { const g = view.chip.slice(2); list = vis.filter(it => (it.g || []).includes(g)); }
   if (view.chip.startsWith('f:')) { const f = view.chip.slice(2); list = vis.filter(it => it.f === f); }
   let groups = groupsFor(list);
   if (unreadOnly) groups = groups.filter(g => !groupRead(g));
