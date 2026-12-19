@@ -105,6 +105,9 @@ ul.list>.row.sel{background:#14385c;box-shadow:inset 3px 0 0 var(--accent)}
   .row{gap:6px}
   .row .tm{flex-basis:32px;font-size:10px}
   .row .topic,.row .tm .hh{display:none}
+  /* スマホは見出しを2行まで（3行目から…） */
+  .row .tt,.rel a{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:17px}
+  .row .ln,.rel li{align-items:flex-start}
   .row .tt{font-size:12px}
 }
 .btag{font-size:11px;color:var(--accent)}
