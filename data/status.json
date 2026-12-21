@@ -1,101 +1,101 @@
 {
  "yahoo-top": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 4
+  "last_ok": 1797814322,
+  "added": 8
  },
  "nhk-top": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 7,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 5
+  "last_ok": 1797814322,
+  "added": 1
  },
  "yahoo-domestic": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 0
+  "last_ok": 1797814322,
+  "added": 2
  },
  "ceek-politics": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 100,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 7
+  "last_ok": 1797814322,
+  "added": 3
  },
  "nhk-politics": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
-  "n": 117,
+  "n": 118,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 0
+  "last_ok": 1797814322,
+  "added": 1
  },
  "seijiyama": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 4,
   "fails": 0,
-  "last_ok": 1797803404,
+  "last_ok": 1797814322,
   "added": 0
  },
  "chibatopi": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
-  "n": 45,
+  "n": 44,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 0
+  "last_ok": 1797814322,
+  "added": 1
  },
  "chibatele": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1797803404,
+  "last_ok": 1797814322,
   "added": 0
  },
  "gnews-chiba": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
-  "n": 112,
+  "n": 108,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 37
+  "last_ok": 1797814322,
+  "added": 32
  },
  "note-japotify": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "rss",
   "n": 25,
   "fails": 0,
-  "last_ok": 1797803404,
+  "last_ok": 1797814322,
   "added": 0
  },
  "anime-news-all": {
-  "at": 1797803404,
+  "at": 1797814322,
   "ok": true,
   "mode": "newsall",
-  "n": 4742,
+  "n": 4748,
   "fails": 0,
-  "last_ok": 1797803404,
-  "added": 2782
+  "last_ok": 1797814322,
+  "added": 2788
  }
 }
