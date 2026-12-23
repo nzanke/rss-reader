@@ -1,101 +1,101 @@
 {
  "yahoo-top": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1798050670,
+  "last_ok": 1798069037,
   "added": 8
  },
  "nhk-top": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 7,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 3
+  "last_ok": 1798069037,
+  "added": 6
  },
  "yahoo-domestic": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 8,
   "fails": 0,
-  "last_ok": 1798050670,
+  "last_ok": 1798069037,
   "added": 1
  },
  "ceek-politics": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 100,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 27
+  "last_ok": 1798069037,
+  "added": 3
  },
  "nhk-politics": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
-  "n": 110,
+  "n": 114,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 9
+  "last_ok": 1798069037,
+  "added": 3
  },
  "seijiyama": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 4,
   "fails": 0,
-  "last_ok": 1798050670,
+  "last_ok": 1798069037,
   "added": 0
  },
  "chibatopi": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 45,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 0
+  "last_ok": 1798069037,
+  "added": 1
  },
  "chibatele": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 50,
   "fails": 0,
-  "last_ok": 1798050670,
+  "last_ok": 1798069037,
   "added": 0
  },
  "gnews-chiba": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 103,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 20
+  "last_ok": 1798069037,
+  "added": 29
  },
  "note-japotify": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "rss",
   "n": 25,
   "fails": 0,
-  "last_ok": 1798050670,
+  "last_ok": 1798069037,
   "added": 0
  },
  "anime-news-all": {
-  "at": 1798050670,
+  "at": 1798069037,
   "ok": true,
   "mode": "newsall",
-  "n": 5303,
+  "n": 5307,
   "fails": 0,
-  "last_ok": 1798050670,
-  "added": 3405
+  "last_ok": 1798069037,
+  "added": 3410
  }
 }
