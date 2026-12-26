@@ -1,0 +1,101 @@
+{
+ "yahoo-top": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 8,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 8
+ },
+ "nhk-top": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 7,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 5
+ },
+ "yahoo-domestic": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 8,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 3
+ },
+ "ceek-politics": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 100,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 0
+ },
+ "nhk-politics": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 129,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 0
+ },
+ "seijiyama": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 4,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 0
+ },
+ "chibatopi": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 49,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 2
+ },
+ "chibatele": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 50,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 0
+ },
+ "gnews-chiba": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 107,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 12
+ },
+ "note-japotify": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "rss",
+  "n": 25,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 0
+ },
+ "anime-news-all": {
+  "at": 1798299010,
+  "ok": true,
+  "mode": "newsall",
+  "n": 5741,
+  "fails": 0,
+  "last_ok": 1798299010,
+  "added": 3890
+ }
+}
